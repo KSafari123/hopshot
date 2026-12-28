@@ -58,7 +58,8 @@ export class GameScene extends Phaser.Scene {
       maxSize: 8,
       allowGravity: false,
       createCallback: (obj) => {
-        const body = (obj as Phaser.Physics.Arcade.Sprite).body as Phaser.Physics.Arcade.Body | null;
+        const body = (obj as Phaser.Physics.Arcade.Sprite)
+          .body as Phaser.Physics.Arcade.Body | null;
         if (body) body.allowGravity = false;
       },
     });
@@ -69,7 +70,11 @@ export class GameScene extends Phaser.Scene {
     this.stampPlatforms(level.shootBlocks, "block", this.blocks);
 
     for (const s of level.stars) {
-      const star = this.stars.create(s.x, s.y, "star") as Phaser.Physics.Arcade.Sprite;
+      const star = this.stars.create(
+        s.x,
+        s.y,
+        "star",
+      ) as Phaser.Physics.Arcade.Sprite;
       star.refreshBody();
     }
 
@@ -79,7 +84,11 @@ export class GameScene extends Phaser.Scene {
       this.enemies.add(w.sprite);
     }
 
-    this.goal = this.physics.add.staticSprite(level.goal.x, level.goal.y, "goal");
+    this.goal = this.physics.add.staticSprite(
+      level.goal.x,
+      level.goal.y,
+      "goal",
+    );
 
     for (const sign of level.signs) {
       this.add
@@ -112,15 +121,31 @@ export class GameScene extends Phaser.Scene {
     this.physics.add.overlap(
       this.shots,
       this.blocks,
-      (shot, block) => this.hitShootBlock(shot as Phaser.Physics.Arcade.Sprite, block as Phaser.Physics.Arcade.Sprite),
-      (shot, block) => this.bodiesLive(shot as Phaser.Physics.Arcade.Sprite, block as Phaser.Physics.Arcade.Sprite),
+      (shot, block) =>
+        this.hitShootBlock(
+          shot as Phaser.Physics.Arcade.Sprite,
+          block as Phaser.Physics.Arcade.Sprite,
+        ),
+      (shot, block) =>
+        this.bodiesLive(
+          shot as Phaser.Physics.Arcade.Sprite,
+          block as Phaser.Physics.Arcade.Sprite,
+        ),
     );
 
     this.physics.add.overlap(
       this.shots,
       this.enemies,
-      (shot, enemy) => this.hitEnemyShot(shot as Phaser.Physics.Arcade.Sprite, enemy as Phaser.Physics.Arcade.Sprite),
-      (shot, enemy) => this.bodiesLive(shot as Phaser.Physics.Arcade.Sprite, enemy as Phaser.Physics.Arcade.Sprite),
+      (shot, enemy) =>
+        this.hitEnemyShot(
+          shot as Phaser.Physics.Arcade.Sprite,
+          enemy as Phaser.Physics.Arcade.Sprite,
+        ),
+      (shot, enemy) =>
+        this.bodiesLive(
+          shot as Phaser.Physics.Arcade.Sprite,
+          enemy as Phaser.Physics.Arcade.Sprite,
+        ),
     );
 
     this.physics.add.overlap(
@@ -164,7 +189,11 @@ export class GameScene extends Phaser.Scene {
     }
 
     for (const cp of level.checkpoints) {
-      if (px > cp.x - 30 && Math.abs(py - cp.y) < 120 && cp.x >= this.checkpoint.x) {
+      if (
+        px > cp.x - 30 &&
+        Math.abs(py - cp.y) < 120 &&
+        cp.x >= this.checkpoint.x
+      ) {
         this.checkpoint = { x: cp.x, y: cp.y };
       }
     }
@@ -173,7 +202,8 @@ export class GameScene extends Phaser.Scene {
     for (const s of leftover) {
       if (
         s.active &&
-        (s.x < this.cameras.main.scrollX - 40 || s.x > this.cameras.main.scrollX + this.scale.width + 40)
+        (s.x < this.cameras.main.scrollX - 40 ||
+          s.x > this.cameras.main.scrollX + this.scale.width + 40)
       ) {
         this.killShot(s);
       }
@@ -182,11 +212,23 @@ export class GameScene extends Phaser.Scene {
 
   private drawSky(): void {
     const g = this.add.graphics();
-    g.fillGradientStyle(palette.skyTop, palette.skyTop, palette.skyBottom, palette.skyBottom, 1);
+    g.fillGradientStyle(
+      palette.skyTop,
+      palette.skyTop,
+      palette.skyBottom,
+      palette.skyBottom,
+      1,
+    );
     g.fillRect(0, 0, level.width, level.height);
     g.setScrollFactor(0.15);
     for (let i = 0; i < 8; i++) {
-      const c = this.add.circle(180 + i * 520, 90 + (i % 3) * 40, 50 + (i % 2) * 20, 0xffffff, 0.35);
+      const c = this.add.circle(
+        180 + i * 520,
+        90 + (i % 3) * 40,
+        50 + (i % 2) * 20,
+        0xffffff,
+        0.35,
+      );
       c.setScrollFactor(0.2);
     }
   }
@@ -197,14 +239,23 @@ export class GameScene extends Phaser.Scene {
     group: Phaser.Physics.Arcade.StaticGroup = this.solids,
   ): void {
     for (const r of rects) {
-      const sprite = this.add.tileSprite(r.x + r.w / 2, r.y + r.h / 2, r.w, r.h, key);
+      const sprite = this.add.tileSprite(
+        r.x + r.w / 2,
+        r.y + r.h / 2,
+        r.w,
+        r.h,
+        key,
+      );
       group.add(sprite);
       const body = sprite.body as Phaser.Physics.Arcade.StaticBody | null;
       body?.updateFromGameObject();
     }
   }
 
-  private bodiesLive(a: Phaser.Physics.Arcade.Sprite, b: Phaser.Physics.Arcade.Sprite): boolean {
+  private bodiesLive(
+    a: Phaser.Physics.Arcade.Sprite,
+    b: Phaser.Physics.Arcade.Sprite,
+  ): boolean {
     return a.active && b.active && !!a.body?.enable && !!b.body?.enable;
   }
 
@@ -224,12 +275,18 @@ export class GameScene extends Phaser.Scene {
     this.scoreText.setText(`Stars  ${this.score}`);
   }
 
-  private hitShootBlock(shot: Phaser.Physics.Arcade.Sprite, block: Phaser.Physics.Arcade.Sprite): void {
+  private hitShootBlock(
+    shot: Phaser.Physics.Arcade.Sprite,
+    block: Phaser.Physics.Arcade.Sprite,
+  ): void {
     this.killShot(shot);
     this.sleepBody(block);
   }
 
-  private hitEnemyShot(shot: Phaser.Physics.Arcade.Sprite, enemy: Phaser.Physics.Arcade.Sprite): void {
+  private hitEnemyShot(
+    shot: Phaser.Physics.Arcade.Sprite,
+    enemy: Phaser.Physics.Arcade.Sprite,
+  ): void {
     this.killShot(shot);
     this.defeatEnemy(enemy);
   }
@@ -245,7 +302,8 @@ export class GameScene extends Phaser.Scene {
     if (this.time.now < this.invulnUntil || this.dying || this.leaving) return;
     const pBody = this.player.sprite.body as Phaser.Physics.Arcade.Body;
     const eBody = enemy.body as Phaser.Physics.Arcade.Body;
-    const stomping = pBody.velocity.y > 80 && pBody.bottom <= eBody.center.y + 8;
+    const stomping =
+      pBody.velocity.y > 80 && pBody.bottom <= eBody.center.y + 8;
     if (stomping) {
       this.defeatEnemy(enemy);
       this.player.sprite.setVelocityY(-420);
@@ -289,15 +347,30 @@ export class GameScene extends Phaser.Scene {
     this.paused = !this.paused;
     this.physics.world.isPaused = this.paused;
     if (this.paused) {
-      this.pauseLayer = this.add.container(0, 0).setScrollFactor(0).setDepth(2000);
-      const dim = this.add.rectangle(this.scale.width / 2, this.scale.height / 2, this.scale.width, this.scale.height, palette.overlay, 0.55);
+      this.pauseLayer = this.add
+        .container(0, 0)
+        .setScrollFactor(0)
+        .setDepth(2000);
+      const dim = this.add.rectangle(
+        this.scale.width / 2,
+        this.scale.height / 2,
+        this.scale.width,
+        this.scale.height,
+        palette.overlay,
+        0.55,
+      );
       const label = this.add
-        .text(this.scale.width / 2, this.scale.height / 2, "Paused\nEsc to resume", {
-          fontFamily: "Trebuchet MS, Segoe UI, sans-serif",
-          fontSize: "36px",
-          color: palette.textLight,
-          align: "center",
-        })
+        .text(
+          this.scale.width / 2,
+          this.scale.height / 2,
+          "Paused\nEsc to resume",
+          {
+            fontFamily: "Trebuchet MS, Segoe UI, sans-serif",
+            fontSize: "36px",
+            color: palette.textLight,
+            align: "center",
+          },
+        )
         .setOrigin(0.5);
       this.pauseLayer.add([dim, label]);
     } else {

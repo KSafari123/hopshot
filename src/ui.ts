@@ -4,7 +4,10 @@ import { palette } from "./palette";
 export const KEY_LEGEND =
   "Move  ← →  or  A D     Jump  Space     Wall jump  Space on wall     Shoot  F     Pause  Esc";
 
-export function addKeyLegend(scene: Phaser.Scene, y = 16): Phaser.GameObjects.Text {
+export function addKeyLegend(
+  scene: Phaser.Scene,
+  y = 16,
+): Phaser.GameObjects.Text {
   return scene.add
     .text(scene.scale.width / 2, y, KEY_LEGEND, {
       fontFamily: "Trebuchet MS, Segoe UI, sans-serif",

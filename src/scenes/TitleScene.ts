@@ -9,7 +9,13 @@ export class TitleScene extends Phaser.Scene {
   create(): void {
     const { width, height } = this.scale;
     const bg = this.add.graphics();
-    bg.fillGradientStyle(palette.skyTop, palette.skyTop, palette.skyBottom, palette.skyBottom, 1);
+    bg.fillGradientStyle(
+      palette.skyTop,
+      palette.skyTop,
+      palette.skyBottom,
+      palette.skyBottom,
+      1,
+    );
     bg.fillRect(0, 0, width, height);
 
     this.add
@@ -31,14 +37,21 @@ export class TitleScene extends Phaser.Scene {
       .setOrigin(0.5);
 
     this.add
-      .text(width / 2, 180, "A cute parkour-shooter you can play in the browser", {
-        fontFamily: "Trebuchet MS, Segoe UI, sans-serif",
-        fontSize: "22px",
-        color: palette.text,
-      })
+      .text(
+        width / 2,
+        180,
+        "A cute parkour-shooter you can play in the browser",
+        {
+          fontFamily: "Trebuchet MS, Segoe UI, sans-serif",
+          fontSize: "22px",
+          color: palette.text,
+        },
+      )
       .setOrigin(0.5);
 
-    const box = this.add.rectangle(width / 2, 300, 780, 150, 0x1d3557, 0.78).setStrokeStyle(4, 0xffffff, 0.35);
+    const box = this.add
+      .rectangle(width / 2, 300, 780, 150, 0x1d3557, 0.78)
+      .setStrokeStyle(4, 0xffffff, 0.35);
     this.add
       .text(box.x, 245, "Controls", {
         fontFamily: "Trebuchet MS, Segoe UI, sans-serif",

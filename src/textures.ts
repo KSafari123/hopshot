@@ -2,7 +2,14 @@ import Phaser from "phaser";
 import { palette } from "./palette";
 
 export function ensureTextures(scene: Phaser.Scene): void {
-  makeRoundRect(scene, "platform", 48, 48, palette.platform, palette.platformDark);
+  makeRoundRect(
+    scene,
+    "platform",
+    48,
+    48,
+    palette.platform,
+    palette.platformDark,
+  );
   makeRoundRect(scene, "ground", 48, 48, palette.ground, palette.groundDark);
   makeRoundRect(scene, "wall", 48, 48, palette.wall, 0x4a6a78);
   makeRoundRect(scene, "block", 48, 48, 0x9b5de5, 0x6a4c93);

@@ -136,7 +136,13 @@ export class Player {
   private spark(time: number): void {
     this.sprite.setTint(0xfff3b0);
     this.sparkAt = time + 120;
-    const p = this.scene.add.circle(this.sprite.x, this.sprite.y + 12, 8, 0xffe66d, 0.8);
+    const p = this.scene.add.circle(
+      this.sprite.x,
+      this.sprite.y + 12,
+      8,
+      0xffe66d,
+      0.8,
+    );
     this.scene.tweens.add({
       targets: p,
       alpha: 0,
@@ -149,7 +155,8 @@ export class Player {
   private fire(): void {
     const x = this.sprite.x + this.facing * 22;
     const y = this.sprite.y;
-    const shot = this.shots.get(x, y, "shot") as Phaser.Physics.Arcade.Sprite | undefined;
+    const shot = this.shots.get(x, y, "shot") as
+      Phaser.Physics.Arcade.Sprite | undefined;
     if (!shot) return;
     shot.enableBody(true, x, y, true, true);
     const body = shot.body as Phaser.Physics.Arcade.Body;
